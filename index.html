@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Visualize and compare FIFO, LRU, and Optimal page replacement with an interactive operating systems simulator.">
+    <title>Page Replacement Algorithm Simulator | Memory Lab</title>
+    <script>
+      try {
+        if (localStorage.getItem('memory-lab-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./assets/simulator.css">
+    <script defer src="./assets/simulator.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Enable JavaScript to use the Page Replacement Algorithm Simulator.</noscript>
+  </body>
+</html>

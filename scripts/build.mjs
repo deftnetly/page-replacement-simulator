@@ -1,0 +1,34 @@
+import { context, build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const serving = process.argv.includes('--serve');
+const options = {
+  absWorkingDir: root,
+  entryPoints: { simulator: 'src/main.jsx' },
+  outdir: 'assets',
+  bundle: true,
+  format: 'iife',
+  jsx: 'automatic',
+  platform: 'browser',
+  target: ['es2020'],
+  minify: true,
+  legalComments: 'external',
+  define: { 'process.env.NODE_ENV': '"production"' },
+  logLevel: 'info',
+};
+
+if (serving) {
+  const buildContext = await context(options);
+  try {
+    await buildContext.rebuild();
+    await buildContext.watch();
+    const { port } = await buildContext.serve({ host: '127.0.0.1', servedir: root });
+    console.log(`Memory Lab is running at http://127.0.0.1:${port}/`);
+  } catch (error) {
+    await buildContext.dispose();
+    throw error;
+  }
+} else {
+  await build(options);
+}
