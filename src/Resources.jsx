@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Cpu, Save, TrendingUp } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Cpu, TrendingUp } from 'lucide-react';
 import { ALGORITHMS, GLOSSARY } from './data.js';
-import { readStorage, writeStorage } from './storage.js';
 import { AlgorithmIcon, PageHeading } from './ui.jsx';
 
 export function Learn({ focusAlgorithm }) {
@@ -32,48 +31,35 @@ export function Learn({ focusAlgorithm }) {
   </>;
 }
 
-const PROJECT_FIELDS = [
-  ['members', 'Group members', 'Enter group member names'], ['section', 'Section', 'Enter section'],
-  ['professor', 'Professor', 'Enter professor’s name'], ['university', 'University', 'Enter university'],
-  ['year', 'Academic year', 'Enter academic year'],
+const GROUP_MEMBERS = [
+  'Batain, Harvey C.',
+  'Cao, Charles Adrian R.',
+  'Medina, Mark Laurence E.',
+  'Ramirez, John Wayne D.',
+  'Tulali, Sean Lestat T.',
 ];
-const PROJECT_DEFAULTS = {
-  members: [
-    'Batain, Harvey C.',
-    'Cao, Charles Adrian R.',
-    'Medina, Mark Laurence E.',
-    'Ramirez, John Wayne D.',
-    'Tulali, Sean Lestat T.',
-  ].join('\n'),
-  section: 'BSCS 4-YA-1',
-  professor: 'Ms. Julie Pecho',
-  university: 'Our Lady of Fatima University - Laguna Campus',
-  year: '4th year',
-};
-const ABOUT_KEY = 'memory-lab-project-v1';
+const PROJECT_DETAILS = [
+  ['Section', 'BSCS 4-YA-1'],
+  ['Professor', 'Ms. Julie Pecho'],
+  ['University', 'Our Lady of Fatima University - Laguna Campus'],
+  ['Academic year', '4th year'],
+];
 
 export function About() {
-  const [fields, setFields] = useState(() => {
-    const stored = readStorage(ABOUT_KEY, {});
-    return Object.fromEntries(PROJECT_FIELDS.map(([key]) => [key, typeof stored?.[key] === 'string' && stored[key].trim() ? stored[key] : PROJECT_DEFAULTS[key]]));
-  });
-  const [message, setMessage] = useState('');
-  function save(event) {
-    event.preventDefault();
-    setMessage(writeStorage(ABOUT_KEY, fields) ? 'Project details saved in this browser.' : 'Browser storage is unavailable. Project details could not be saved.');
-  }
-
   return <>
     <PageHeading title="About System" description="Project information for the Operating Systems final project." />
     <section className="card padded"><span className="icon-tile fifo"><Cpu size={22} /></span><h2>Page Replacement Algorithm Simulator</h2><p className="muted">An interactive web-based educational simulator that demonstrates and compares page replacement algorithms used in virtual memory management.</p>
       <dl className="project-meta"><div><dt>Subject</dt><dd>Operating Systems</dd></div><div><dt>Project type</dt><dd>Final Project</dd></div></dl>
     </section>
-    <section className="card padded"><div className="section-heading compact"><div><h2>Project details</h2></div></div>
-      <form onSubmit={save}><div className="form-grid project-fields">{PROJECT_FIELDS.map(([key, label, placeholder]) => <label className={`field ${key === 'members' ? 'field-full' : ''}`} key={key}>{label}{key === 'members'
-        ? <textarea rows="6" value={fields[key]} placeholder={placeholder} onChange={(event) => { setFields({ ...fields, [key]: event.target.value }); setMessage(''); }} />
-        : <input value={fields[key]} placeholder={placeholder} onChange={(event) => { setFields({ ...fields, [key]: event.target.value }); setMessage(''); }} />}</label>)}</div>
-        <div className="button-row setup-actions"><button type="submit" className="button primary"><Save size={17} /> Save project details</button>{message && <p className="muted" role="status">{message}</p>}</div>
-      </form>
+    <section className="card padded" aria-labelledby="project-details-title">
+      <h2 id="project-details-title" className="section-heading">Project details</h2>
+      <dl className="project-details">
+        <div className="project-members">
+          <dt>Group members</dt>
+          <dd><ul>{GROUP_MEMBERS.map((member) => <li key={member}>{member}</li>)}</ul></dd>
+        </div>
+        {PROJECT_DETAILS.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
     </section>
   </>;
 }

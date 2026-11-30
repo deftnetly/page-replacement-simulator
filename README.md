@@ -29,7 +29,7 @@ Open the local URL printed by the dev server. Reload the browser after editing s
 - Comparison tables with shared ranks, four SVG charts, and fault totals across 1–10 frames.
 - Customizable Belady’s Anomaly experiment for FIFO, LRU, and Optimal.
 - Searchable history with replay, deletion, CSV export, and browser-local storage. A playback run is saved when it first reaches its final step. Running a comparison explicitly saves it immediately. The built-in preview and anomaly experiment are available for exploration.
-- Virtual-memory glossary, algorithm examples, editable academic details, collapsible navigation, and light and dark themes.
+- Virtual-memory glossary, algorithm examples, project credits, collapsible navigation, and light and dark themes.
 
 ## Algorithm logic
 

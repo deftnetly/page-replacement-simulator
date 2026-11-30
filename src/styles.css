@@ -348,8 +348,8 @@ dialog::backdrop { background: #0d152ab0; }
 .full-reference span { overflow-wrap: anywhere; max-height: 140px; overflow: auto; color: var(--muted); }
 .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
 .glossary > div { min-width: 0; padding: 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--subtle); }
-.glossary dt, .learning-tradeoffs dt, .project-meta dt { font-weight: 700; }
-.glossary dd, .learning-tradeoffs dd, .project-meta dd { margin: 4px 0 0; color: var(--muted); }
+.glossary dt, .learning-tradeoffs dt, .project-meta dt, .project-details dt { font-weight: 700; }
+.glossary dd, .learning-tradeoffs dd, .project-meta dd, .project-details dd { margin: 4px 0 0; color: var(--muted); }
 .learning-card { scroll-margin-top: calc(var(--header-height) + 16px); margin-top: 12px; }
 .learning-card:focus { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 .learning-heading { display: flex; gap: 11px; align-items: center; }
@@ -358,7 +358,9 @@ dialog::backdrop { background: #0d152ab0; }
 .learning-example p { color: var(--muted); margin-top: 3px; }
 .learning-tradeoffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .project-meta { display: flex; flex-wrap: wrap; gap: 10px 25px; margin-top: 14px; }
-.project-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px 22px; }
+.project-members { grid-column: 1 / -1; }
+.project-members ul { margin: 0; padding-inline-start: 20px; }
 
 @media (max-width: 1120px) {
   :root { --sidebar-width: 214px; }
