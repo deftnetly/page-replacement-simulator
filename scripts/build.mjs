@@ -1,12 +1,15 @@
 import { context, build } from 'esbuild';
+import { copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const rootUrl = new URL('../', import.meta.url);
+const root = fileURLToPath(rootUrl);
 const serving = process.argv.includes('--serve');
+const staticBuild = process.argv.includes('--static');
 const options = {
   absWorkingDir: root,
   entryPoints: { simulator: 'src/main.jsx' },
-  outdir: 'assets',
+  outdir: staticBuild ? 'dist/assets' : 'assets',
   bundle: true,
   format: 'iife',
   jsx: 'automatic',
@@ -31,4 +34,7 @@ if (serving) {
   }
 } else {
   await build(options);
+  if (staticBuild) {
+    await copyFile(new URL('index.html', rootUrl), new URL('dist/index.html', rootUrl));
+  }
 }

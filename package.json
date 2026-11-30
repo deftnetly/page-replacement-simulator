@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:vercel": "node scripts/build.mjs --static",
     "dev": "node scripts/build.mjs --serve",
     "test": "node --test"
   },

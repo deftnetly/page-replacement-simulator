@@ -15,7 +15,11 @@ npm run dev
 
 Open the local URL printed by the dev server. Reload the browser after editing source files. Use `npm run build` to regenerate the offline assets and `npm test` to run the automated tests.
 
-To deploy on GitHub Pages, push `index.html` and the built `assets/` directory with the project and choose the containing branch’s root as the Pages source. Asset URLs are relative, and navigation uses URL fragments so each section works under a repository subpath.
+## Deploy
+
+**GitHub Pages.** Push `index.html` and the built `assets/` directory with the project and choose the containing branch’s root as the Pages source. Asset URLs are relative, and navigation uses URL fragments so each section works under a repository subpath.
+
+**Vercel.** Import the repository with its root as the Vercel project directory. The checked-in `vercel.json` runs `npm run build:vercel` and publishes `dist/`, which contains the HTML entry point and bundled assets. Deploy a commit that includes `vercel.json`.
 
 ## Features
 
